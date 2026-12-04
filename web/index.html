@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PDQ-4 人格倾向自测</title>
+<meta name="description" content="PDQ-4 人格倾向自测：107 道题，12 个维度。答案不上传，只存在于本机浏览器，可中断继续。">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121311" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a6b5f'/%3E%3Cpath d='M9 21V11h6a5 5 0 0 1 0 10H9z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ============ 首页 ============ -->
+  <section class="view view--home" id="view-home">
+    <header class="topbar topbar--home">
+      <button class="iconbtn theme-toggle" data-theme-toggle type="button" aria-label="切换深浅色"></button>
+    </header>
+
+    <main class="home">
+      <div class="hero">
+        <h1 class="hero__title">
+          <span class="hero__brand">PDQ-4</span>
+          <span class="hero__cn">人格倾向自测</span>
+        </h1>
+        <p class="hero__lede">107 道二选一的题，约 12 分钟。<br>凭第一感觉答，做完拿到 12 个维度的得分。</p>
+        <ul class="meta-list">
+          <li><span class="meta-list__num">107</span><span class="meta-list__unit">题</span></li>
+          <li><span class="meta-list__num">12</span><span class="meta-list__unit">维度</span></li>
+          <li><span class="meta-list__num">12</span><span class="meta-list__unit">分钟</span></li>
+        </ul>
+      </div>
+
+      <!-- 未完成的进度 -->
+      <div class="resume" id="resume-card" hidden>
+        <div class="resume__ring" id="resume-ring"></div>
+        <div class="resume__body">
+          <p class="resume__title" id="resume-title">上次没答完</p>
+          <p class="resume__sub" id="resume-sub"></p>
+        </div>
+        <div class="resume__actions">
+          <button class="btn btn--sm btn--primary" id="btn-resume" type="button">继续作答</button>
+          <button class="btn btn--sm btn--quiet" id="btn-restart" type="button">重来</button>
+        </div>
+      </div>
+
+      <!-- 上次结果 -->
+      <button class="lastresult" id="last-result" type="button" hidden>
+        <span class="lastresult__label">上次结果</span>
+        <span class="lastresult__value" id="last-result-text"></span>
+        <span class="lastresult__arrow" aria-hidden="true">→</span>
+      </button>
+
+      <div class="cta-row">
+        <button class="btn btn--primary btn--lg" id="btn-start" type="button">开始作答</button>
+        <p class="fineprint">
+          107 题，可以答一半先离开，回来接着答。
+        </p>
+      </div>
+
+      <section class="privacy" aria-labelledby="privacy-title">
+        <h2 class="section-label" id="privacy-title">你的答案去哪了</h2>
+        <p>这个页面没有服务器，也没有统计代码。107 道题的答案写在这台设备浏览器的本地存储里，不上传，也没有任何后台能看到。页面本身就是几个静态文件，没有上报接口。</p>
+        <p>换一台设备、换一个浏览器，或者清掉浏览器数据，记录就没了。断网也能从头答到尾，不信可以关掉网络试。</p>
+        <p class="privacy__warn">PDQ-4 是筛查问卷，不是诊断。人格障碍的诊断只能由精神科医生给出。</p>
+      </section>
+
+      <section class="dims">
+        <h2 class="section-label">12 个维度</h2>
+        <ul class="chips" id="dim-chips"></ul>
+      </section>
+
+      <details class="about">
+        <summary>关于这份问卷</summary>
+        <div class="about__body">
+          <p>PDQ-4 按 DSM-Ⅳ 编制，107 个项目分成 12 组，对应偏执型、分裂样、分裂型、癔病型、自恋型、边缘型、反社会型、回避型、依赖型、强迫型、被动攻击型、抑郁型 12 种人格倾向。</p>
+          <p>阈值定得偏低，为的是尽量不漏人。代价是过线的人远多于真正符合诊断的人，所以看结果时，分数和阈值只能当线索。这份问卷也用于健康人群，帮人了解自己的性格倾向。</p>
+          <p class="about__hint">作答不上传、不统计，只留在本机。</p>
+        </div>
+      </details>
+    </main>
+
+    <footer class="footer">
+      <span>PDQ-4 人格倾向自测</span>
+      <span>不上传 · 只存本机</span>
+    </footer>
+  </section>
+
+  <!-- ============ 答题 ============ -->
+  <section class="view view--quiz" id="view-quiz" hidden>
+    <header class="quizbar">
+      <button class="iconbtn" id="btn-quit" type="button" aria-label="退出答题，返回首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="quizbar__mid">
+        <span class="quizbar__count" id="quiz-count">第 1 题 / 共 107</span>
+        <span class="quizbar__saved" id="saved-flag" aria-live="polite"></span>
+      </div>
+      <button class="iconbtn iconbtn--grid" id="btn-sheet" type="button" aria-label="打开答题卡">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+      </button>
+    </header>
+    <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="107" aria-valuenow="0" id="pbar"><i id="pbar-fill"></i></div>
+
+    <main class="quiz" id="quiz">
+      <div class="q-stage" id="q-stage">
+        <p class="q-index" id="q-index"></p>
+        <h1 class="q-text" id="q-text"></h1>
+        <p class="q-note" id="q-note" hidden></p>
+        <div class="options" id="options" role="radiogroup" aria-labelledby="q-text"></div>
+        <p class="q-hint">
+          <span class="q-hint__tap">点选后自动进入下一题</span>
+          <span class="q-hint__kbd">按 <kbd>1</kbd> <kbd>2</kbd> 选择，<kbd>←</kbd> <kbd>→</kbd> 翻页</span>
+        </p>
+      </div>
+    </main>
+
+    <footer class="quiznav">
+      <button class="navbtn" id="btn-prev" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>上一题</span>
+      </button>
+      <p class="kbdhint" id="kbd-hint"><kbd>1</kbd><kbd>2</kbd> 选择 · <kbd>←</kbd><kbd>→</kbd> 翻页</p>
+      <button class="navbtn navbtn--next" id="btn-next" type="button">
+        <span>下一题</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </footer>
+  </section>
+
+  <!-- ============ 结果 ============ -->
+  <section class="view view--result" id="view-result" hidden>
+    <header class="quizbar quizbar--result">
+      <button class="iconbtn" id="btn-back-home" type="button" aria-label="返回首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="quizbar__mid"><span class="quizbar__count">结果</span></div>
+      <div class="quizbar__right">
+        <button class="iconbtn" id="btn-print" type="button" aria-label="打印或存为 PDF">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V4h10v4M7 18H4v-6h16v6h-3M7 14h10v7H7z"/></svg>
+        </button>
+        <button class="iconbtn theme-toggle" data-theme-toggle type="button" aria-label="切换深浅色"></button>
+      </div>
+    </header>
+    <main class="result" id="result-body"></main>
+  </section>
+
+</div>
+
+<!-- 答题卡 -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__backdrop" data-close-sheet></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <header class="sheet__head">
+      <div>
+        <h2 class="sheet__title" id="sheet-title">答题卡</h2>
+        <p class="sheet__sub" id="sheet-sub"></p>
+      </div>
+      <button class="iconbtn" type="button" data-close-sheet aria-label="关闭答题卡">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="sheet__legend">
+      <span><i class="dot dot--done"></i>已答</span>
+      <span><i class="dot dot--now"></i>当前</span>
+      <span><i class="dot"></i>未答</span>
+    </div>
+    <div class="sheet__grid" id="sheet-grid"></div>
+    <footer class="sheet__foot">
+      <button class="btn btn--quiet btn--block" id="btn-jump-unanswered" type="button">跳到第一道未答题</button>
+      <button class="btn btn--primary btn--block" id="btn-finish" type="button">查看结果</button>
+    </footer>
+  </div>
+</div>
+
+<!-- 确认对话框 -->
+<div class="dialog" id="dialog" hidden>
+  <div class="dialog__backdrop" data-close-dialog></div>
+  <div class="dialog__box" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-desc">
+    <h2 class="dialog__title" id="dialog-title"></h2>
+    <p class="dialog__desc" id="dialog-desc"></p>
+    <div class="dialog__actions">
+      <button class="btn btn--quiet" id="dialog-cancel" type="button">取消</button>
+      <button class="btn btn--danger" id="dialog-ok" type="button">确定</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/questions.js"></script>
+<script src="assets/model.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
